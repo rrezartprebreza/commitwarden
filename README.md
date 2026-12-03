@@ -1,5 +1,11 @@
 # commitwarden
 
+[![CI](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/rrezartprebreza/commitwarden)](https://github.com/rrezartprebreza/commitwarden/releases)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
+
 **Catch secrets before they're committed.** A small, local secret scanner for git
 repositories: no config to write, no network calls, no telemetry, pure Python with no
 runtime dependencies.
@@ -44,13 +50,13 @@ It is a first line of defence on your machine. It does not replace server-side s
 Requires Python 3.10+ and git.
 
 ```bash
-pipx install git+https://github.com/rrezartprebreza/commitwarden
+pipx install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
 ```
 
 Or into the current environment:
 
 ```bash
-pip install git+https://github.com/rrezartprebreza/commitwarden
+pip install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
 ```
 
 ## Usage
@@ -255,7 +261,7 @@ Add to `.pre-commit-config.yaml` in your project:
 ```yaml
 repos:
   - repo: https://github.com/rrezartprebreza/commitwarden
-    rev: main   # better: pin a commit SHA
+    rev: v0.1.0
     hooks:
       - id: commitwarden
 ```
@@ -295,7 +301,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/rrezartprebreza/commitwarden
+      - run: pip install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
       - run: commitwarden --all
       - run: commitwarden --history
 ```
@@ -339,7 +345,7 @@ git clone https://github.com/rrezartprebreza/commitwarden
 cd commitwarden
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest              # 180 tests
+.venv/bin/pytest              # 181 tests
 .venv/bin/commitwarden --all     # the repository scans itself clean
 ```
 
@@ -356,4 +362,4 @@ appears in the source and the repository passes its own scan.
 
 ## License
 
-MIT, as declared in `pyproject.toml`.
+[MIT](LICENSE) © 2026 Rrezart Prebreza. See the [changelog](CHANGELOG.md) for release notes.

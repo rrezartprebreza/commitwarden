@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import __version__
 from .allow import is_ignored, load_ignores, looks_binary
 from .detectors import Finding, scan_line
 
@@ -191,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-entropy", action="store_true", help="skip entropy-based rules")
     ap.add_argument("--max-commits", type=_positive_int, help="limit history depth")
     ap.add_argument("-q", "--quiet", action="store_true", help="print nothing; use the exit code")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args = ap.parse_args(argv)
 
     try:

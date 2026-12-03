@@ -5,9 +5,33 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "commitwarden"
 version = "0.1.0"
-description = "Catch secrets before they're committed."
+description = "Catch secrets before they're committed. Local, zero-config, no network, no telemetry."
+readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+authors = [{name = "Rrezart Prebreza"}]
+keywords = ["secrets", "secret-scanning", "security", "git", "pre-commit", "credentials", "devsecops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/rrezartprebreza/commitwarden"
+Issues = "https://github.com/rrezartprebreza/commitwarden/issues"
+Changelog = "https://github.com/rrezartprebreza/commitwarden/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

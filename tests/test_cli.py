@@ -219,3 +219,12 @@ def test_max_commits_must_be_positive(repo, value):
     with pytest.raises(SystemExit) as exc:
         main(["--history", "--max-commits", value])
     assert exc.value.code == EXIT_ERROR
+
+
+def test_version(capsys):
+    from commitwarden import __version__
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip() == f"commitwarden {__version__}"
+    assert __version__ == "0.1.0"

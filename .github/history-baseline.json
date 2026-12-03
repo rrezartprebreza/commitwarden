@@ -1,0 +1,42 @@
+[
+  {
+    "path": "tests/test_detectors.py",
+    "line": 5,
+    "rule": "aws-access-key-id",
+    "secret": "AKIAI\u2026PLE",
+    "fingerprint": "1a5d44a2dca1",
+    "commit": "756c816de2a11d1f5f671adb1a503c1e24a9be95"
+  },
+  {
+    "path": "tests/test_detectors.py",
+    "line": 26,
+    "rule": "generic-assignment",
+    "secret": "x9K\u20264w",
+    "fingerprint": "43b6bd32f7d6",
+    "commit": "756c816de2a11d1f5f671adb1a503c1e24a9be95"
+  },
+  {
+    "path": "tests/test_detectors.py",
+    "line": 26,
+    "rule": "generic-assignment",
+    "secret": "x9K\u2026Q3",
+    "fingerprint": "fdb7dde92bda",
+    "commit": "f7f893d638cf46ed59c14ff4649f1c975cc432a5"
+  },
+  {
+    "path": "tests/test_detectors.py",
+    "line": 27,
+    "rule": "generic-assignment",
+    "secret": "Zr8\u2026Lp",
+    "fingerprint": "da6ba0d292f6",
+    "commit": "f7f893d638cf46ed59c14ff4649f1c975cc432a5"
+  },
+  {
+    "path": "tests/test_detectors.py",
+    "line": 38,
+    "rule": "db-url-with-password",
+    "secret": "hu\u2026",
+    "fingerprint": "3c78868b4a27",
+    "commit": "756c816de2a11d1f5f671adb1a503c1e24a9be95"
+  }
+]
