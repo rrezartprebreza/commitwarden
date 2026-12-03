@@ -1,4 +1,4 @@
-# leakhound
+# commitwarden
 
 **Catch secrets before they're committed.** A small, local secret scanner for git
 repositories: no config to write, no network calls, no telemetry, pure Python with no
@@ -6,7 +6,7 @@ runtime dependencies.
 
 ```console
 $ git add settings.py .env
-$ leakhound
+$ commitwarden
 .env:1  generic-assignment  x9K…4w  [43b6bd32f7d6]
 settings.py:3  db-url-with-password  Hun…s9  [1718457635e3]
 settings.py:4  aws-access-key-id  AKIAI…PLE  [1a5d44a2dca1]
@@ -18,7 +18,7 @@ settings.py:4  aws-access-key-id  AKIAI…PLE  [1a5d44a2dca1]
 
 Credentials end up in git history all the time, and once pushed they have to be treated as
 leaked: rotating them is the only real fix. Many scanners are large binaries, need
-configuration, or send data to a service, so developers turn them off. leakhound aims to be
+configuration, or send data to a service, so developers turn them off. commitwarden aims to be
 the one you leave on: it works with zero setup, has no dependencies beyond Python and git,
 and never touches the network.
 
@@ -44,13 +44,13 @@ It is a first line of defence on your machine. It does not replace server-side s
 Requires Python 3.10+ and git.
 
 ```bash
-pipx install git+https://github.com/rrezartprebreza/leakhound
+pipx install git+https://github.com/rrezartprebreza/commitwarden
 ```
 
 Or into the current environment:
 
 ```bash
-pip install git+https://github.com/rrezartprebreza/leakhound
+pip install git+https://github.com/rrezartprebreza/commitwarden
 ```
 
 ## Usage
@@ -59,9 +59,9 @@ Run it anywhere inside a git repository. It always scans from the repository roo
 
 | Command | Scans |
 |---|---|
-| `leakhound` or `leakhound --staged` | The staged version of every added, copied, modified or renamed file: exactly what the next commit will contain. Unstaged edits are ignored. |
-| `leakhound --all` | Every tracked file plus untracked files that are not `.gitignore`d, as they are on disk. |
-| `leakhound --history` | Every line ever added in every commit on every branch and tag, including secrets that were later deleted. Each finding names its commit. |
+| `commitwarden` or `commitwarden --staged` | The staged version of every added, copied, modified or renamed file: exactly what the next commit will contain. Unstaged edits are ignored. |
+| `commitwarden --all` | Every tracked file plus untracked files that are not `.gitignore`d, as they are on disk. |
+| `commitwarden --history` | Every line ever added in every commit on every branch and tag, including secrets that were later deleted. Each finding names its commit. |
 
 ### Options
 
@@ -92,7 +92,7 @@ path:line  rule  redacted-secret  [fingerprint]  (commit …, with --history onl
 ```
 
 ```console
-$ leakhound --history
+$ commitwarden --history
 .env:1  generic-assignment  x9K…4w  [43b6bd32f7d6]  (commit 9c513ab67a)
 deploy.py:1  github-pat  ghp_x7…R8tY  [c3577d3c4374]  (commit 7d3e2bc448)
 settings.py:3  db-url-with-password  Hun…s9  [1718457635e3]  (commit 9c513ab67a)
@@ -191,19 +191,19 @@ AUTH_TOKEN=`…`                 backticks
 - Any file with a NUL byte in its first 8 KB (treated as binary).
 - Symlinks, which could point outside the repository.
 
-Any of these paths can be brought back with a `!` pattern in `.leakhoundignore`.
+Any of these paths can be brought back with a `!` pattern in `.commitwardenignore`.
 
 ## Suppressing false positives
 
 ### Inline
 
-Put `leakhound:allow` anywhere on the line, usually in a comment:
+Put `commitwarden:allow` anywhere on the line, usually in a comment:
 
 ```python
-TEST_KEY = "sk_test_…"  # leakhound:allow
+TEST_KEY = "sk_test_…"  # commitwarden:allow
 ```
 
-### By path: `.leakhoundignore`
+### By path: `.commitwardenignore`
 
 A file at the repository root, in `.gitignore` syntax. Comments go on their own lines.
 
@@ -227,13 +227,13 @@ matches a directory covers everything inside it.
 
 ### By fingerprint: baseline
 
-When adopting leakhound in an existing repository, record what it finds today and fail
+When adopting commitwarden in an existing repository, record what it finds today and fail
 only on new secrets:
 
 ```bash
-leakhound --all --json > .leakhound-baseline.json
-git add .leakhound-baseline.json
-leakhound --all --baseline .leakhound-baseline.json   # exit 0 until something new appears
+commitwarden --all --json > .commitwarden-baseline.json
+git add .commitwarden-baseline.json
+commitwarden --all --baseline .commitwarden-baseline.json   # exit 0 until something new appears
 ```
 
 The baseline can be the `--json` output as is, or just the fingerprints:
@@ -254,10 +254,10 @@ Add to `.pre-commit-config.yaml` in your project:
 
 ```yaml
 repos:
-  - repo: https://github.com/rrezartprebreza/leakhound
+  - repo: https://github.com/rrezartprebreza/commitwarden
     rev: main   # better: pin a commit SHA
     hooks:
-      - id: leakhound
+      - id: commitwarden
 ```
 
 Then:
@@ -267,12 +267,12 @@ pipx install pre-commit
 pre-commit install
 ```
 
-The hook runs `leakhound --staged`, so it checks exactly what is being committed.
+The hook runs `commitwarden --staged`, so it checks exactly what is being committed.
 
 ### As a plain git hook
 
 ```bash
-printf '#!/bin/sh\nexec leakhound --staged\n' > .git/hooks/pre-commit
+printf '#!/bin/sh\nexec commitwarden --staged\n' > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
@@ -283,7 +283,7 @@ To commit anyway in an emergency: `git commit --no-verify`.
 A GitHub Actions job that fails the build when a secret is pushed:
 
 ```yaml
-name: leakhound
+name: commitwarden
 on: [push, pull_request]
 jobs:
   scan:
@@ -295,9 +295,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/rrezartprebreza/leakhound
-      - run: leakhound --all
-      - run: leakhound --history
+      - run: pip install git+https://github.com/rrezartprebreza/commitwarden
+      - run: commitwarden --all
+      - run: commitwarden --history
 ```
 
 ## How it works
@@ -335,19 +335,19 @@ jobs:
 ## Development
 
 ```bash
-git clone https://github.com/rrezartprebreza/leakhound
-cd leakhound
+git clone https://github.com/rrezartprebreza/commitwarden
+cd commitwarden
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest              # 180 tests
-.venv/bin/leakhound --all     # the repository scans itself clean
+.venv/bin/commitwarden --all     # the repository scans itself clean
 ```
 
 Tests live in `tests/`:
 
 - `test_detectors.py`: every rule, assignment styles, false positives, and redaction for every
   length.
-- `test_allow.py`: default skips and `.leakhoundignore` patterns.
+- `test_allow.py`: default skips and `.commitwardenignore` patterns.
 - `test_cli.py`: all three modes against real temporary git repositories, exit codes,
   baselines, odd file names and personal git config.
 

@@ -1,4 +1,4 @@
-"""Ignore rules: default skips, .leakhoundignore globs, binary sniffing."""
+"""Ignore rules: default skips, .commitwardenignore globs, binary sniffing."""
 from __future__ import annotations
 
 from fnmatch import fnmatchcase
@@ -19,8 +19,8 @@ SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".lock", ".png", ".jpg",
 
 
 def load_ignores(root: Path) -> list[str]:
-    """Patterns from .leakhoundignore, in order; a leading "!" re-includes a path."""
-    f = root / ".leakhoundignore"
+    """Patterns from .commitwardenignore, in order; a leading "!" re-includes a path."""
+    f = root / ".commitwardenignore"
     if not f.is_file():
         return []
     pats = []

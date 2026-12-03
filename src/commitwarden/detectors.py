@@ -125,7 +125,7 @@ class Finding:
 
 def scan_line(line: str, path: str, line_no: int, *, use_entropy: bool = True,
               commit: str = "") -> list[Finding]:
-    if "leakhound:allow" in line:
+    if "commitwarden:allow" in line:
         return []
     line = line[:MAX_LINE]
     out: list[Finding] = []

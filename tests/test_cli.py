@@ -5,7 +5,7 @@ import subprocess
 import pytest
 
 from fakes import AWS_KEY, GITHUB_PAT
-from leakhound.cli import EXIT_CLEAN, EXIT_ERROR, EXIT_FOUND, main
+from commitwarden.cli import EXIT_CLEAN, EXIT_ERROR, EXIT_FOUND, main
 
 
 @pytest.fixture
@@ -90,8 +90,8 @@ def test_non_ascii_and_spaced_paths(repo, capsys):
     assert run_json(capsys, "--all")[1][0]["path"] == "dír with space/çfg.py"
 
 
-def test_leakhoundignore(repo, capsys):
-    write(repo, ".leakhoundignore", "fixtures/*\n*.txt\n!keep.txt\n")
+def test_commitwardenignore(repo, capsys):
+    write(repo, ".commitwardenignore", "fixtures/*\n*.txt\n!keep.txt\n")
     write(repo, "fixtures/k.py", f"k = '{AWS_KEY}'\n")
     write(repo, "drop.txt", f"k = '{AWS_KEY}'\n")
     write(repo, "keep.txt", f"k = '{AWS_KEY}'\n")
@@ -204,7 +204,7 @@ def test_not_a_git_repo(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
     code, _, err = run(capsys, "--all")
     assert code == EXIT_ERROR
-    assert err.startswith("leakhound: ")
+    assert err.startswith("commitwarden: ")
 
 
 def test_git_missing(repo, monkeypatch, capsys):

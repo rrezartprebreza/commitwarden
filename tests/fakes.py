@@ -1,6 +1,6 @@
 """Fake secrets for tests, assembled from pieces so no full token sits in the source.
 
-That keeps `leakhound --all` clean on this repository and keeps hosting providers'
+That keeps `commitwarden --all` clean on this repository and keeps hosting providers'
 push protection from flagging the test suite.
 """
 
@@ -9,7 +9,7 @@ R = "x7Kq9mZ2pL4wR8tY3vB6"  # 20 distinct characters: high entropy
 AWS_KEY = "AKIA" + "IOSFODNN7EXAMPLE"
 GITHUB_PAT = "ghp_" + (R * 2)[:36]
 
-# rule -> (line containing the secret, the secret leakhound should report)
+# rule -> (line containing the secret, the secret commitwarden should report)
 TOKENS = {
     "aws-access-key-id": AWS_KEY,
     "github-pat": GITHUB_PAT,

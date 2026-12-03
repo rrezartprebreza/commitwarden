@@ -1,4 +1,4 @@
-"""leakhound CLI."""
+"""commitwarden CLI."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ EXIT_CLEAN, EXIT_FOUND, EXIT_ERROR = 0, 1, 2
 
 # Settings that keep git output parseable whatever the user's config says.
 _GIT_BASE = ["git", "-c", "core.quotePath=false", "-c", "color.ui=never"]
-_COMMIT_MARK = "leakhound-commit "
+_COMMIT_MARK = "commitwarden-commit "
 _HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 
 
@@ -180,7 +180,7 @@ def _to_json(f: Finding) -> dict[str, object]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="leakhound",
+    ap = argparse.ArgumentParser(prog="commitwarden",
                                  description="Catch secrets before they're committed.")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--staged", action="store_true", help="scan staged changes (default)")
@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             found = scan_staged(root, extra, use_entropy)
     except (ScanError, OSError) as exc:
-        print(f"leakhound: {exc}", file=sys.stderr)
+        print(f"commitwarden: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
     findings = [f for f in dedupe(found) if f.fingerprint not in baseline]
@@ -218,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{f.path}:{f.line_no}  {f.rule}  {f.redacted}  [{f.fingerprint}]{where}")
         print(f"\n{len(findings)} secret(s) found.", file=sys.stderr)
     elif not args.quiet:
-        print("leakhound: clean.", file=sys.stderr)
+        print("commitwarden: clean.", file=sys.stderr)
 
     return EXIT_FOUND if findings else EXIT_CLEAN
 

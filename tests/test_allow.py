@@ -1,6 +1,6 @@
 import pytest
 
-from leakhound.allow import is_ignored, load_ignores, looks_binary
+from commitwarden.allow import is_ignored, load_ignores, looks_binary
 
 
 @pytest.mark.parametrize("path", [
@@ -36,7 +36,7 @@ def test_ignore_patterns(pats, path, ignored):
 
 
 def test_load_ignores_keeps_order_and_negation(tmp_path):
-    (tmp_path / ".leakhoundignore").write_text("# comment\n\n*.txt\n  !keep.txt  \n")
+    (tmp_path / ".commitwardenignore").write_text("# comment\n\n*.txt\n  !keep.txt  \n")
     assert load_ignores(tmp_path) == ["*.txt", "!keep.txt"]
 
 

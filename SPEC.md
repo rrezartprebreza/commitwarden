@@ -1,4 +1,4 @@
-# leakhound
+# commitwarden
 
 Catch secrets before they're committed. Local, fast, zero-config, no telemetry.
 
@@ -14,11 +14,11 @@ require config, or phone home. Developers disable them.
 ## Detection
 1. High-confidence provider patterns.
 2. Generic key/value assignments above a Shannon-entropy floor.
-3. Inline `leakhound:allow` and `.leakhoundignore` globs.
+3. Inline `commitwarden:allow` and `.commitwardenignore` globs.
 4. Baseline file of accepted fingerprints.
 
 ## CLI
-leakhound [--staged|--all|--history] [--json] [--baseline PATH] [--no-entropy]
+commitwarden [--staged|--all|--history] [--json] [--baseline PATH] [--no-entropy]
           [--max-commits N] [-q]
 
 Exit: 0 clean, 1 findings, 2 error.

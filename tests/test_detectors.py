@@ -4,7 +4,7 @@ import string
 import pytest
 
 from fakes import AWS_KEY, PROVIDER_CASES, R
-from leakhound.detectors import RULES, entropy, fingerprint, redact, scan_line
+from commitwarden.detectors import RULES, entropy, fingerprint, redact, scan_line
 
 
 def rules(line: str, **kw) -> list[str]:
@@ -23,12 +23,12 @@ def test_rule_detects_exactly_its_secret(rule):
 
 
 @pytest.mark.parametrize("line", [
-    '"api_key": "x9Kq2mZ7pL4wQ3"',          # JSON  leakhound:allow
-    "db_password: Zr8Qm4vT1xLp",             # YAML  leakhound:allow
-    "export GITHUB_TOKEN=x9Kq2mZ7pL4w",      # shell  leakhound:allow
-    'apiKey := "x9Kq2mZ7pL4w"',              # Go  leakhound:allow
-    "'clientSecret' => 'x9Kq2mZ7pL4w',",     # PHP  leakhound:allow
-    "AUTH_TOKEN=`x9Kq2mZ7pL4w`",            # leakhound:allow
+    '"api_key": "x9Kq2mZ7pL4wQ3"',          # JSON  commitwarden:allow
+    "db_password: Zr8Qm4vT1xLp",             # YAML  commitwarden:allow
+    "export GITHUB_TOKEN=x9Kq2mZ7pL4w",      # shell  commitwarden:allow
+    'apiKey := "x9Kq2mZ7pL4w"',              # Go  commitwarden:allow
+    "'clientSecret' => 'x9Kq2mZ7pL4w',",     # PHP  commitwarden:allow
+    "AUTH_TOKEN=`x9Kq2mZ7pL4w`",            # commitwarden:allow
 ])
 def test_generic_assignment_styles(line):
     assert rules(line) == ["generic-assignment"]
@@ -65,11 +65,11 @@ def test_provider_match_wins_over_generic():
 
 
 def test_inline_allow_suppresses():
-    assert rules(f"x = {AWS_KEY}  # leakhound:allow") == []
+    assert rules(f"x = {AWS_KEY}  # commitwarden:allow") == []
 
 
 def test_no_entropy_skips_only_entropy_rules():
-    assert rules('api_key = "x9Kq2mZ7pL4w"', use_entropy=False) == []  # leakhound:allow
+    assert rules('api_key = "x9Kq2mZ7pL4w"', use_entropy=False) == []  # commitwarden:allow
     assert rules(f"x = {AWS_KEY}", use_entropy=False) == ["aws-access-key-id"]
 
 
