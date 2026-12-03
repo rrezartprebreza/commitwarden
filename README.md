@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/rrezartprebreza/commitwarden)](https://github.com/rrezartprebreza/commitwarden/releases)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/rrezartprebreza/commitwarden/blob/main/pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/rrezartprebreza/commitwarden/blob/main/LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/rrezartprebreza/commitwarden/blob/main/pyproject.toml)
 
 **Catch secrets before they're committed.** A small, local secret scanner for git
 repositories: no config to write, no network calls, no telemetry, pure Python with no
@@ -362,4 +362,4 @@ appears in the source and the repository passes its own scan.
 
 ## License
 
-[MIT](LICENSE) © 2026 Rrezart Prebreza. See the [changelog](CHANGELOG.md) for release notes.
+[MIT](https://github.com/rrezartprebreza/commitwarden/blob/main/LICENSE) © 2026 Rrezart Prebreza. See the [changelog](https://github.com/rrezartprebreza/commitwarden/blob/main/CHANGELOG.md) for release notes.

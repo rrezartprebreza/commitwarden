@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -227,4 +228,6 @@ def test_version(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip() == f"commitwarden {__version__}"
-    assert __version__ == "0.1.0"
+    # The installed version is the one in pyproject.toml (no tomllib on Python 3.10).
+    pyproject = (Path(__file__).parents[1] / "pyproject.toml").read_text()
+    assert f'version = "{__version__}"' in pyproject
