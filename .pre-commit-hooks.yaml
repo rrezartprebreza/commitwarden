@@ -1,0 +1,6 @@
+- id: leakhound
+  name: leakhound secret scan
+  entry: leakhound --staged
+  language: python
+  types: [text]
+  pass_filenames: false

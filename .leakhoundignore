@@ -1,0 +1,4 @@
+# gitignore-style globs, one per line
+*.example
+fixtures/*
+docs/samples/*
