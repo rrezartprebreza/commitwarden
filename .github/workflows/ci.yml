@@ -42,3 +42,40 @@ jobs:
       - run: python -m pip install .
       - run: commitwarden --all
       - run: commitwarden --history --baseline .github/history-baseline.json
+
+  action:
+    name: GitHub Action (commitwarden-action@v1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Clean repository passes
+        uses: rrezartprebreza/commitwarden-action@v1
+        with:
+          mode: history
+          baseline: .github/history-baseline.json
+
+      - name: Make a throwaway repository with a fake key
+        run: |
+          mkdir "$RUNNER_TEMP/leaky" && cd "$RUNNER_TEMP/leaky"
+          git init -q
+          key="AKIA""IOSFODNN7EXAMPLE"   # AWS's documented example key, split so this file stays clean
+          printf 'aws_key = "%s"\n' "$key" > settings.py
+
+      - name: Leaky repository is caught
+        id: leaky
+        continue-on-error: true
+        uses: rrezartprebreza/commitwarden-action@v1
+        with:
+          working-directory: ${{ runner.temp }}/leaky
+
+      - name: Check the action failed with one finding
+        env:
+          OUTCOME: ${{ steps.leaky.outcome }}
+          FINDINGS: ${{ steps.leaky.outputs.findings }}
+        run: |
+          echo "outcome=$OUTCOME findings=$FINDINGS"
+          test "$OUTCOME" = failure
+          test "$FINDINGS" = 1
