@@ -16,20 +16,25 @@ class Rule:
     entropy_floor: float | None = None
     # Loose rules (generic assignments, URLs) also reject placeholders and code references.
     loose: bool = False
+    # If set, the "key" group of the match must contain this pattern (checked outside the regex).
+    key_filter: re.Pattern[str] | None = None
 
 
 def _r(name: str, regex: str, group: int | None = None,
-       entropy_floor: float | None = None, loose: bool = False) -> Rule:
+       entropy_floor: float | None = None, loose: bool = False,
+       key_filter: str | None = None) -> Rule:
     pattern = re.compile(regex)
     if group is None:
-        # Secret is the first capture group if the pattern has one, else the whole match.
-        group = 1 if pattern.groups else 0
-    return Rule(name, pattern, group, entropy_floor, loose)
+        # Secret is the "secret" group, else the first capture group, else the whole match.
+        group = pattern.groupindex.get("secret", 1 if pattern.groups else 0)
+    kf = re.compile(key_filter, re.IGNORECASE) if key_filter else None
+    return Rule(name, pattern, group, entropy_floor, loose, kf)
 
 
-# Key names that usually hold a secret, with any prefix/suffix: STRIPE_SECRET_KEY, dbPassword, x-api-key.
-_KEY_NAME = (r"[\w.\-]*?(?:api[_\-]?key|secret|token|passw(?:or)?d|pwd|auth|credential|private[_\-]?key)"
-             r"[\w.\-]*")
+# Words that make a key name secret-sounding, anywhere in it: STRIPE_SECRET_KEY, dbPassword, x-api-key.
+# Matched against the whole name after the regex, not inside it: searching for a word inside an
+# identifier in the regex itself backtracks quadratically on long runs of identifier characters.
+_SECRET_WORDS = r"api[_\-]?key|secret|token|passw(?:or)?d|pwd|auth|credential|private[_\-]?key"
 
 RULES: tuple[Rule, ...] = (
     _r("aws-access-key-id", r"\b(?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}\b"),
@@ -54,12 +59,13 @@ RULES: tuple[Rule, ...] = (
     _r("private-key-block",
        r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY(?: BLOCK)?-----"),
     _r("jwt", r"\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}"),
-    _r("db-url-with-password", r"\b[a-z][a-z0-9+.\-]*://[^:@/\s]+:([^@/\s]{4,})@", loose=True),
+    _r("db-url-with-password", r"\b[a-z][a-z0-9+.\-]{0,30}://[^:@/\s]+:([^@/\s]{4,})@", loose=True),
     _r("bearer-token", r"(?i)\bbearer\s+([A-Za-z0-9_\-.=+/]{20,})",
        entropy_floor=3.5, loose=True),
     _r("generic-assignment",
-       rf"(?i)(?<![\w.\-]){_KEY_NAME}[\"']?\s*(?::=|=>|[:=])\s*[\"'`]?([A-Za-z0-9_\-+/=.]{{12,}})",
-       entropy_floor=3.5, loose=True),
+       r"(?<![\w.\-])(?P<key>[\w.\-]+)[\"']?\s*(?::=|=>|[:=])\s*[\"'`]?"
+       r"(?P<secret>[A-Za-z0-9_\-+/=.]{12,})",
+       entropy_floor=3.5, loose=True, key_filter=_SECRET_WORDS),
 )
 
 MAX_LINE = 20_000
@@ -134,6 +140,8 @@ def scan_line(line: str, path: str, line_no: int, *, use_entropy: bool = True,
         if rule.entropy_floor is not None and not use_entropy:
             continue
         for m in rule.pattern.finditer(line):
+            if rule.key_filter is not None and not rule.key_filter.search(m.group("key")):
+                continue
             secret = (m.group(rule.group) or "").strip().strip("\"'`")
             if not secret or secret in seen:
                 continue

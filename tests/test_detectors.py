@@ -102,3 +102,28 @@ def test_fingerprint_is_stable():
 def test_entropy_orders_correctly():
     assert entropy("") == 0.0
     assert entropy("aaaaaaaaaaaa") < entropy("x9Kq2mZ7pL4w")
+
+
+@pytest.mark.parametrize("line", [
+    "a" * 20_000,
+    "a." * 10_000,
+    "token" * 4_000,
+    "api-key-" * 2_500,
+    "secret_" * 2_858,
+    "sk-" * 6_666,
+    "password=" * 2_222,
+    "x://" + "a:" * 9_990,
+], ids=lambda s: repr(s[:10]))
+def test_long_lines_scan_in_linear_time(line):
+    import time
+    start = time.perf_counter()
+    scan_line(line, "a.py", 1)
+    assert time.perf_counter() - start < 0.3  # quadratic backtracking took ~0.8 s here
+
+
+def test_db_url_with_long_scheme_like_prefix_is_fast_and_still_detected():
+    import time
+    start = time.perf_counter()
+    scan_line("a-" * 10_000, "a.py", 1)
+    assert time.perf_counter() - start < 0.3
+    assert rules("redis+sentinel://app:" + "Hunter2pass9" + "@cache:26379") == ["db-url-with-password"]
