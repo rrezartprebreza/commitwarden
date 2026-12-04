@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: the `generic-assignment` and `db-url-with-password` rules backtracked quadratically
+  on long runs of identifier characters (a 20,000-character line took up to 0.8 s). Every
+  rule now scans in linear time, with a regression test.
+- Docs: animated demo, `SECURITY.md`, `CONTRIBUTING.md`, issue and pull request templates.
+
 ## 0.1.0 (2026-12-03)
 
 First release.

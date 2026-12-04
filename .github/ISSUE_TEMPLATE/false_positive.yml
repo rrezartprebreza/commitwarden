@@ -1,0 +1,40 @@
+name: False positive
+description: commitwarden flagged something that is not a secret.
+title: "False positive: "
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real secret.** If the flagged value *is* real, rotate it first.
+        Replace values with fakes of the same shape, or describe them.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule name from the output, e.g. `generic-assignment`.
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line, with any value replaced by a fake
+      description: Keep the key name and the syntax; that is usually what matters.
+      render: text
+      placeholder: 'tokenizer = AutoTokenizer.from_pretrained("bert-base")'
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it isn't a secret
+      placeholder: It's a model name / a reference to an environment variable / a public ID ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: commitwarden version
+      description: Output of `commitwarden --version`.
+    validations:
+      required: true

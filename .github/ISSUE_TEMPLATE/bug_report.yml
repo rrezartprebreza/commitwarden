@@ -1,0 +1,31 @@
+name: Bug report
+description: Something else is wrong (crash, wrong exit code, wrong line number, ...).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem (for example a full secret printed, or network access),
+        **don't open an issue**: report it privately as described in SECURITY.md.
+        Never paste a real secret.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran and its output (redacted values only).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: commitwarden version, Python version and OS
+      placeholder: commitwarden 0.1.0, Python 3.12, macOS 15
+    validations:
+      required: true

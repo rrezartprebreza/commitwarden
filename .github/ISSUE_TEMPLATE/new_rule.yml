@@ -1,0 +1,35 @@
+name: New provider rule
+description: Suggest detecting a new kind of API key or token.
+title: "New rule: "
+labels: ["new rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Precise rules work best: a fixed prefix plus a known length and character set.
+        **Never paste a real key.** See CONTRIBUTING.md if you'd like to add the rule yourself.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and key type
+      placeholder: e.g. Datadog API key
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Format
+      description: Prefix, length, characters. A fake example with the same shape helps.
+      placeholder: Starts with "dd_", then 32 lowercase hex characters.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official documentation of the format
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this rule.
