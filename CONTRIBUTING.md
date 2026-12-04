@@ -71,4 +71,21 @@ never the real one. For security problems, see [SECURITY.md](SECURITY.md) instea
 - Changes to output or behaviour go in `CHANGELOG.md` under an "Unreleased" heading.
 - If output changes, regenerate the demo: `.venv/bin/python scripts/demo_svg.py`.
 
+## Releasing (maintainer)
+
+1. Set `version` in `pyproject.toml`, move the "Unreleased" notes in `CHANGELOG.md` under the
+   new version, commit and push.
+2. Publish a GitHub release with the tag `vX.Y.Z`. The Release workflow checks that the tag
+   matches the version, builds the package, tests the built wheel and attaches the wheel and
+   sdist to the release.
+3. Upload those files to PyPI by hand, with a token scoped to the commitwarden project:
+
+   ```bash
+   rm -rf dist && gh release download vX.Y.Z --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+   python -m twine upload dist/*
+   ```
+
+PyPI trusted publishing isn't used: it doesn't accept the immutable OIDC subject GitHub gives
+repositories created after July 15, 2026, and GitHub has no setting to switch it back.
+
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).

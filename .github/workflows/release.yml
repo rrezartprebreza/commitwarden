@@ -1,7 +1,9 @@
 name: Release
 
-# Publishes to PyPI when a GitHub release is published, using PyPI trusted publishing
-# (OpenID Connect): no API token is stored in this repository.
+# Builds, checks and tests the package when a GitHub release is published, then attaches
+# the wheel and sdist to the release. Uploading to PyPI is done by hand (see CONTRIBUTING.md):
+# PyPI trusted publishing does not accept the immutable OIDC subject GitHub uses for this
+# repository, and no PyPI token is stored here.
 # It can also be run by hand for an existing tag (Actions > Release > Run workflow).
 
 on:
@@ -48,18 +50,18 @@ jobs:
           name: dist
           path: dist/
 
-  publish:
-    name: Publish to PyPI
+  attach:
+    name: Attach files to the release
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/project/commitwarden/
     permissions:
-      id-token: write
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
