@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-04)
 
+- Published on PyPI: `pipx install commitwarden`. Releases are uploaded by CI with
+  trusted publishing.
+- The source distribution now includes the full test suite and the changelog.
 - Fixed: the `generic-assignment` and `db-url-with-password` rules backtracked quadratically
   on long runs of identifier characters (a 20,000-character line took up to 0.8 s). Every
   rule now scans in linear time, with a regression test.

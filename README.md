@@ -1,7 +1,7 @@
 # commitwarden
 
 [![CI](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/rrezartprebreza/commitwarden)](https://github.com/rrezartprebreza/commitwarden/releases)
+[![PyPI](https://img.shields.io/pypi/v/commitwarden)](https://pypi.org/project/commitwarden/)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/rrezartprebreza/commitwarden/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/rrezartprebreza/commitwarden/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/rrezartprebreza/commitwarden/blob/main/pyproject.toml)
@@ -48,13 +48,13 @@ It is a first line of defence on your machine. It does not replace server-side s
 Requires Python 3.10+ and git.
 
 ```bash
-pipx install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
+pipx install commitwarden
 ```
 
 Or into the current environment:
 
 ```bash
-pip install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
+pip install commitwarden
 ```
 
 ## Usage
@@ -259,7 +259,7 @@ Add to `.pre-commit-config.yaml` in your project:
 ```yaml
 repos:
   - repo: https://github.com/rrezartprebreza/commitwarden
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: commitwarden
 ```
@@ -299,7 +299,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/rrezartprebreza/commitwarden@v0.1.0
+      - run: pip install commitwarden
       - run: commitwarden --all
       - run: commitwarden --history
 ```
