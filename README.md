@@ -1,4 +1,13 @@
-# commitwarden
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rrezartprebreza/commitwarden/main/docs/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/rrezartprebreza/commitwarden/main/docs/logo-light.svg" alt="commitwarden" width="420">
+  </picture>
+</h1>
+
+<p align="center"><strong>Catch secrets before they're committed.</strong></p>
+
+<p align="center">
 
 [![CI](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/rrezartprebreza/commitwarden/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/commitwarden)](https://pypi.org/project/commitwarden/)
@@ -6,9 +15,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/rrezartprebreza/commitwarden/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/rrezartprebreza/commitwarden/blob/main/pyproject.toml)
 
-**Catch secrets before they're committed.** A small, local secret scanner for git
-repositories: no config to write, no network calls, no telemetry, pure Python with no
-runtime dependencies.
+</p>
+
+A small, local secret scanner for git repositories: no config to write, no network calls,
+no telemetry, pure Python with no runtime dependencies. Use it as a pre-commit hook, in CI
+([GitHub Action](https://github.com/rrezartprebreza/commitwarden-action)) or from the command line.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rrezartprebreza/commitwarden/main/docs/demo.svg"
