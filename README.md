@@ -40,8 +40,36 @@ and never touches the network.
 It is a first line of defence on your machine. It does not replace server-side scanning
 (such as GitHub secret scanning) or a secrets manager, and it does not rewrite history.
 
+## How it compares
+
+| | commitwarden | [gitleaks](https://github.com/gitleaks/gitleaks) | [TruffleHog](https://github.com/trufflesecurity/trufflehog) | [detect-secrets](https://github.com/Yelp/detect-secrets) |
+|---|---|---|---|---|
+| Written in | Python | Go | Go | Python |
+| Install | `pipx install commitwarden` | Binary, Homebrew, Docker | Binary, Homebrew, Docker | `pip`, Homebrew |
+| Runtime dependencies | None (standard library) | None (single binary) | None (single binary) | `pyyaml`, `requests` |
+| License | MIT | MIT | AGPL-3.0 | Apache-2.0 |
+| Built-in rules | 20 | 222 in the default config | 700+ detectors | 27 plugins |
+| Checks whether a key is live | No, never uses the network | No | Yes, calls provider APIs (can be turned off) | Optional, over the network |
+| Scans git history | Yes | Yes | Yes | No, scans files |
+| Other sources | Working tree, staged files | Directories, stdin, archives | S3, GCS, Docker images, GitHub, GitLab and more | Files, single strings |
+| Secrets in output | Always redacted, at most half shown | Redacted with `--redact` | Not documented | Not documented |
+| pre-commit hook | Yes | Yes | Yes | Yes |
+| GitHub Action | [Yes](https://github.com/rrezartprebreza/commitwarden-action), free | Yes, organizations need a free license key | Yes | None official |
+| Baseline / allowlist | Baseline, ignore file, inline comment | Baseline, ignore file, inline comment, config | Inline comment | Baseline, inline comment, exclude options |
+
+Pick commitwarden when you want a hook that installs in seconds, needs no configuration and
+never sends anything anywhere. Pick another tool when you need much broader provider
+coverage (gitleaks, TruffleHog), to know whether a found key still works (TruffleHog), or to
+scan cloud storage, images and organizations (TruffleHog). Many teams run a local hook and a
+server-side scanner together.
+
+<sub>From each project's README and default configuration, checked December 2026. The gitleaks
+README says it is feature complete and its author now works on
+[Betterleaks](https://github.com/betterleaks/betterleaks). Corrections are welcome in an issue.</sub>
+
 ## Contents
 
+- [How it compares](#how-it-compares)
 - [Install](#install)
 - [Usage](#usage)
 - [Output](#output)
